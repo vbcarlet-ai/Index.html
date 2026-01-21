@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brainrots Store</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f0f0f;
+    color: #fff;
+}
+
+header {
+    background: linear-gradient(90deg, #ff0055, #ff9900);
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    padding: 15px;
+}
+
+.card {
+    background: #1c1c1c;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+.price {
+    color: #00ff99;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #00cc88;
+    color: #000;
+}
+
+#status {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #00ff99;
+    display: none;
+}
+
+.footer {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧠 Brainrots Store</h1>
+    <p>Copie o Pix, pague e volte para esta aba</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>🛒 Comprar</h2>
+
+        <select id="produto">
+            <option value="">Selecione o produto</option>
+            <option value="🔥 Esok Sekola">🔥 Esok Sekola</option>
+            <option value="🎲 Brainrot Aleatório">🎲 Brainrot Aleatório</option>
+        </select>
+
+        <p class="price">R$ 10,00</p>
+
+        <input id="usuario" type="text" placeholder="Nome da conta Roblox (SEM senha)">
+
+        <button onclick="pagar()">📋 Copiar Pix e pagar</button>
+
+        <div id="status">
+            ✅ Pix copiado.<br>
+            Vá ao app do banco, pague e volte para esta aba.
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>⚠️ Nunca pedimos senha do Roblox</p>
+</div>
+
+<script>
+const CHAVE_PIX = "03652094905";
+const NUMERO_WHATS = "5549991024069";
+let aguardandoRetorno = false;
+
+function copiarPix(texto) {
+    const input = document.createElement("input");
+    input.value = texto;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    document.body.removeChild(input);
+}
+
+function pagar() {
+    const produto = document.getElementById("produto").value;
+    const usuario = document.getElementById("usuario").value.trim();
+    const status = document.getElementById("status");
+
+    if (!produto || !usuario) {
+        alert("❌ Selecione o produto e informe o usuário Roblox.");
+        return;
+    }
+
+    copiarPix(CHAVE_PIX);
+
+    status.style.display = "block";
+    aguardandoRetorno = true;
+}
+
+window.addEventListener("focus", () => {
+    if (aguardandoRetorno) {
+        const produto = document.getElementById("produto").value;
+        const usuario = document.getElementById("usuario").value.trim();
+
+        const mensagem = encodeURIComponent(
+            "Olá! Já realizei o pagamento.\n" +
+            "Produto: " + produto + "\n" +
+            "Usuário Roblox: " + usuario
+        );
+
+        window.open("https://wa.me/" + NUMERO_WHATS + "?text=" + mensagem, "_blank");
+        aguardandoRetorno = false;
+    }
+});
+</script>
+
+</body>
+</html>
